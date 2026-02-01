@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Payment Options - FIFA World Cup 2026 Tickets</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #FFD700; margin: 0; padding: 15px; }
+    .payment-container { background: #FFFF00; border: 1px solid #ddd; border-radius: 8px; padding: 30px; max-width: 600px; margin: 20px auto; }
+    .trophy { width: 40px; height: 40px; margin: 0 10px; }
+    h1 { text-align: center; color: #111; display: flex; align-items: center; justify-content: center; }
+    .payment-option { background: #fff; border: 1px solid #ddd; border-radius: 5px; padding: 15px; margin: 10px 0; cursor: pointer; text-decoration: none; color: inherit; display: block; }
+    .payment-option:hover { background: #f0f0f0; }
+    .payment-method { font-weight: bold; font-size: 18px; margin-bottom: 5px; }
+    .payment-details { color: #555; font-size: 14px; }
+    .match-info { background: #e8f4fd; padding: 15px; border-radius: 5px; margin-bottom: 20px; }
+  </style>
+</head>
+<body>
+
+<h1>
+  <img class="trophy" src="https://cdn-icons-png.flaticon.com/512/1021/1021060.png" alt="Trophy">
+  Payment Options
+  <img class="trophy" src="https://cdn-icons-png.flaticon.com/512/1021/1021060.png" alt="Trophy">
+</h1>
+
+<div class="payment-container">
+  <div class="match-info" id="matchInfo">
+    <strong>Selected Match:</strong> <span id="matchName"></span><br>
+    <strong>Price per ticket:</strong> $<span id="matchPrice"></span><br>
+    <strong>Quantity:</strong> <span id="quantity"></span><br>
+    <strong>Total Price:</strong> $<span id="totalPrice"></span>
+  </div>
+
+  <a href="javascript:payWithPayPal()" class="payment-option">
+    <div class="payment-method">PayPal</div>
+    <div class="payment-details">Pay securely with PayPal</div>
+  </a>
+
+  <a href="https://pay.google.com/send/home" target="_blank" class="payment-option">
+    <div class="payment-method">Google Pay</div>
+    <div class="payment-details">Pay with Google Pay</div>
+  </a>
+
+  <a href="javascript:payWithCashApp()" class="payment-option">
+    <div class="payment-method">Cash App</div>
+    <div class="payment-details">Pay with Cash App</div>
+  </a>
+</div>
+
+<script>
+// Get match details from URL parameters
+const urlParams = new URLSearchParams(window.location.search);
+const matchName = urlParams.get('match') || 'Unknown Match';
+const matchPrice = urlParams.get('price') || '0';
+const quantity = urlParams.get('quantity') || '1';
+const totalPrice = (parseFloat(matchPrice) * parseInt(quantity)).toFixed(2);
+
+document.getElementById('matchName').textContent = matchName;
+document.getElementById('matchPrice').textContent = matchPrice;
+document.getElementById('quantity').textContent = quantity;
+document.getElementById('totalPrice').textContent = totalPrice;
+
+function payWithPayPal() {
+  window.open('https://www.paypal.com/paypalme/cyrexone15/' + totalPrice, '_blank');
+}
+
+function payWithGooglePay() {
+  alert('Please send $' + totalPrice + ' to cyrex921@gmail.com via Google Pay. Include match: ' + matchName + ' (Quantity: ' + quantity + ')');
+}
+
+function payWithCashApp() {
+  // Try to open Cash App with payment details
+  const cashAppUrl = `https://cash.app/$Nan1989/${totalPrice}`;
+  
+  // Try to open Cash App directly
+  try {
+    window.open(cashAppUrl, '_blank');
+  } catch (e) {
+    // Fallback message
+    alert('Please send $' + totalPrice + ' to $Nan1989 via Cash App.\n\nMatch: ' + matchName + ' (Quantity: ' + quantity + ')');
+  }
+}
+</script>
+
+</body>
+</html>
