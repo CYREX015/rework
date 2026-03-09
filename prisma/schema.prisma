@@ -1,0 +1,40 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+
+model User {
+  id        String   @id // Maps to Clerk User ID
+  email     String   @unique
+  name      String?
+  orders    Order[]
+  createdAt DateTime @default(now())
+}
+
+model Match {
+  id               String   @id @default(uuid())
+  teams            String   // e.g., "Mexico vs South Africa"
+  date             DateTime
+  venue            String
+  price            Float
+  availableTickets Int
+  totalTickets     Int
+  orders           Order[]
+}
+
+model Order {
+  id            String   @id @default(uuid())
+  userId        String
+  matchId       String
+  quantity      Int
+  totalPrice    Float
+  status        String   // "PENDING", "COMPLETED", "CANCELLED"
+  user          User     @relation(fields: [userId], references: [id])
+  match         Match    @relation(fields: [matchId], references: [id])
+  createdAt     DateTime @default(now())
+}
